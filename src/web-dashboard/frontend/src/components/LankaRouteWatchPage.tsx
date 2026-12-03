@@ -160,140 +160,156 @@ const LankaRouteWatchPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
+    <div className="min-h-screen bg-slate-50/80 pb-24 lg:pb-8">
       <CitizenNavbar />
 
-      {/* Page Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white py-6 shadow-lg">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <Navigation className="h-8 w-8" />
+      {/* Page Subheader */}
+      <div className="bg-white border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-2xl bg-indigo-50 shrink-0">
+                <img src="/icons/map-route.png" alt="LankaRouteWatch" className="h-8 w-8 object-contain" />
+              </div>
               <div>
-                <h1 className="text-2xl font-bold">LankaRouteWatch</h1>
-                <p className="text-blue-100 text-sm">Crowdsourced Road Condition Monitoring</p>
+                <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">LankaRouteWatch</h1>
+                <p className="text-slate-500 text-xs sm:text-sm">Crowdsourced Road Condition Monitoring</p>
               </div>
             </div>
-            <div className="hidden md:flex items-center space-x-2 bg-blue-800 bg-opacity-50 px-4 py-2 rounded-lg">
-              <span className="text-sm">👥 Community Powered</span>
-            </div>
+            <span className="hidden md:inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 border border-indigo-200/80 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+              Community Powered
+            </span>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         {/* Statistics Dashboard */}
         {stats && (
-          <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
-            <div className="flex items-center space-x-3 mb-6">
-              <TrendingUp className="h-7 w-7 text-blue-600" />
-              <h2 className="text-2xl font-bold text-gray-900">National Road Network Status</h2>
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+            <div className="flex items-center gap-2.5 mb-5">
+              <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                <TrendingUp className="h-5 w-5" />
+              </div>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900">National Road Network Status</h2>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
-              <div className="bg-blue-50 rounded-lg p-3 md:p-4 text-center">
-                <p className="text-xs md:text-sm text-gray-600 mb-1">📊 Total Reports</p>
-                <p className="text-2xl md:text-3xl font-bold text-blue-600">{stats.total_reports}</p>
-                <p className="text-xs text-gray-500 mt-1">Crowdsourced</p>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+              <div className="bg-blue-50/80 border border-blue-100 rounded-2xl p-4 text-center">
+                <p className="text-xs font-medium text-slate-600 mb-1">Total Reports</p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-blue-600">{stats.total_reports}</p>
+                <p className="text-[11px] text-slate-500 mt-1">Crowdsourced</p>
               </div>
-              <div className="bg-orange-50 rounded-lg p-3 md:p-4 text-center">
-                <p className="text-xs md:text-sm text-gray-600 mb-1">⚠️ Active Issues</p>
-                <p className="text-2xl md:text-3xl font-bold text-orange-600">{stats.active_reports}</p>
-                <p className="text-xs text-gray-500 mt-1">Needs attention</p>
+              <div className="bg-orange-50/80 border border-orange-100 rounded-2xl p-4 text-center">
+                <p className="text-xs font-medium text-slate-600 mb-1">Active Issues</p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-orange-600">{stats.active_reports}</p>
+                <p className="text-[11px] text-slate-500 mt-1">Needs attention</p>
               </div>
-              <div className="bg-purple-50 rounded-lg p-3 md:p-4 text-center">
-                <p className="text-xs md:text-sm text-gray-600 mb-1">📍 Districts Affected</p>
-                <p className="text-2xl md:text-3xl font-bold text-purple-600">{stats.affected_districts}</p>
-                <p className="text-xs text-gray-500 mt-1">Nationwide</p>
+              <div className="bg-purple-50/80 border border-purple-100 rounded-2xl p-4 text-center">
+                <p className="text-xs font-medium text-slate-600 mb-1">Districts Affected</p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-purple-600">{stats.affected_districts}</p>
+                <p className="text-[11px] text-slate-500 mt-1">Nationwide</p>
               </div>
-              <div className="bg-green-50 rounded-lg p-3 md:p-4 text-center">
-                <p className="text-xs md:text-sm text-gray-600 mb-1">✔️ Resolved</p>
-                <p className="text-2xl md:text-3xl font-bold text-green-600">{stats.resolved_reports}</p>
-                <p className="text-xs text-gray-500 mt-1">Fixed issues</p>
+              <div className="bg-emerald-50/80 border border-emerald-100 rounded-2xl p-4 text-center">
+                <p className="text-xs font-medium text-slate-600 mb-1">Resolved</p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-emerald-600">{stats.resolved_reports}</p>
+                <p className="text-[11px] text-slate-500 mt-1">Fixed issues</p>
               </div>
-              <div className="bg-indigo-50 rounded-lg p-3 md:p-4 text-center">
-                <p className="text-xs md:text-sm text-gray-600 mb-1">👥 Contributors</p>
-                <p className="text-2xl md:text-3xl font-bold text-indigo-600">{stats.total_reports}</p>
-                <p className="text-xs text-gray-500 mt-1">Community driven</p>
+              <div className="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-4 text-center col-span-2 md:col-span-1">
+                <p className="text-xs font-medium text-slate-600 mb-1">Contributors</p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-indigo-600">{stats.total_reports}</p>
+                <p className="text-[11px] text-slate-500 mt-1">Community driven</p>
               </div>
             </div>
 
             {/* Condition Breakdown */}
-            <div className="mt-6 grid grid-cols-2 md:grid-cols-5 gap-3">
-              <div className="bg-red-50 rounded p-3">
-                <p className="text-xs text-gray-600">🚧 Blocked</p>
-                <p className="text-xl font-bold text-red-600">{stats.by_condition.blocked || 0}</p>
+            <div className="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <div className="bg-rose-50/70 border border-rose-100 rounded-xl p-3 flex items-center justify-between">
+                <span className="text-xs font-medium text-slate-600">Blocked</span>
+                <span className="text-lg font-extrabold text-red-600">{stats.by_condition.blocked || 0}</span>
               </div>
-              <div className="bg-blue-50 rounded p-3">
-                <p className="text-xs text-gray-600">🌊 Flooded</p>
-                <p className="text-xl font-bold text-blue-600">{stats.by_condition.flooded || 0}</p>
+              <div className="bg-sky-50/70 border border-sky-100 rounded-xl p-3 flex items-center justify-between">
+                <span className="text-xs font-medium text-slate-600">Flooded</span>
+                <span className="text-lg font-extrabold text-blue-600">{stats.by_condition.flooded || 0}</span>
               </div>
-              <div className="bg-orange-50 rounded p-3">
-                <p className="text-xs text-gray-600">🔨 Damaged</p>
-                <p className="text-xl font-bold text-orange-600">{stats.by_condition.damaged || 0}</p>
+              <div className="bg-orange-50/70 border border-orange-100 rounded-xl p-3 flex items-center justify-between">
+                <span className="text-xs font-medium text-slate-600">Damaged</span>
+                <span className="text-lg font-extrabold text-orange-600">{stats.by_condition.damaged || 0}</span>
               </div>
-              <div className="bg-yellow-50 rounded p-3">
-                <p className="text-xs text-gray-600">⛰️ Landslide</p>
-                <p className="text-xl font-bold text-yellow-600">{stats.by_condition.landslide || 0}</p>
+              <div className="bg-amber-50/70 border border-amber-100 rounded-xl p-3 flex items-center justify-between">
+                <span className="text-xs font-medium text-slate-600">Landslide</span>
+                <span className="text-lg font-extrabold text-amber-600">{stats.by_condition.landslide || 0}</span>
               </div>
-              <div className="bg-purple-50 rounded p-3">
-                <p className="text-xs text-gray-600">⚠️ Hazardous</p>
-                <p className="text-xl font-bold text-purple-600">{stats.by_condition.hazardous || 0}</p>
+              <div className="bg-purple-50/70 border border-purple-100 rounded-xl p-3 flex items-center justify-between col-span-2 sm:col-span-1">
+                <span className="text-xs font-medium text-slate-600">Hazardous</span>
+                <span className="text-lg font-extrabold text-purple-600">{stats.by_condition.hazardous || 0}</span>
               </div>
             </div>
           </div>
         )}
 
         {/* Action Buttons */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <button
             onClick={() => navigate('/citizen/report-road')}
-            className="bg-red-600 hover:bg-red-700 text-white p-6 rounded-xl shadow-lg transition-all transform hover:scale-105"
+            className="bg-white hover:bg-rose-50/40 border border-slate-200/80 hover:border-red-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all text-left flex items-center gap-4 group"
           >
-            <AlertTriangle className="h-12 w-12 mx-auto mb-3" />
-            <h3 className="text-xl font-bold">Report Road Issue</h3>
-            <p className="text-sm text-red-100 mt-1">Submit road condition report</p>
+            <div className="p-3 rounded-2xl bg-red-50 text-red-600 shrink-0 group-hover:scale-105 transition-transform">
+              <AlertTriangle className="h-7 w-7" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-slate-900">Report Road Issue</h3>
+              <p className="text-xs text-slate-500 mt-0.5">Submit road condition report</p>
+            </div>
           </button>
 
           <button
             onClick={() => navigate('/citizen/safe-routes')}
-            className="bg-green-600 hover:bg-green-700 text-white p-6 rounded-xl shadow-lg transition-all transform hover:scale-105"
+            className="bg-white hover:bg-emerald-50/40 border border-slate-200/80 hover:border-emerald-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all text-left flex items-center gap-4 group"
           >
-            <Navigation className="h-12 w-12 mx-auto mb-3" />
-            <h3 className="text-xl font-bold">Find Safe Routes</h3>
-            <p className="text-sm text-green-100 mt-1">Get route recommendations</p>
+            <div className="p-3 rounded-2xl bg-emerald-50 text-emerald-600 shrink-0 group-hover:scale-105 transition-transform">
+              <Navigation className="h-7 w-7" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-slate-900">Find Safe Routes</h3>
+              <p className="text-xs text-slate-500 mt-0.5">Get route recommendations</p>
+            </div>
           </button>
 
           <button
             onClick={() => navigate('/citizen/route-map')}
-            className="bg-blue-600 hover:bg-blue-700 text-white p-6 rounded-xl shadow-lg transition-all transform hover:scale-105"
+            className="bg-white hover:bg-indigo-50/40 border border-slate-200/80 hover:border-indigo-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all text-left flex items-center gap-4 group"
           >
-            <MapPin className="h-12 w-12 mx-auto mb-3" />
-            <h3 className="text-xl font-bold">View Route Map</h3>
-            <p className="text-sm text-blue-100 mt-1">Interactive road status map</p>
+            <div className="p-3 rounded-2xl bg-indigo-50 text-indigo-600 shrink-0 group-hover:scale-105 transition-transform">
+              <MapPin className="h-7 w-7" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-slate-900">View Route Map</h3>
+              <p className="text-xs text-slate-500 mt-0.5">Interactive road status map</p>
+            </div>
           </button>
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">View</label>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">View</label>
               <select
                 value={view}
                 onChange={(e) => setView(e.target.value as 'reports' | 'stats')}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500"
               >
                 <option value="stats">Statistics</option>
                 <option value="reports">Crowdsourced Reports</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">District</label>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">District</label>
               <select
                 value={selectedDistrict}
                 onChange={(e) => setSelectedDistrict(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500"
               >
                 <option value="">All Districts</option>
                 {SRI_LANKA_DISTRICTS.map(district => (
@@ -302,11 +318,11 @@ const LankaRouteWatchPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Condition</label>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Condition</label>
               <select
                 value={selectedCondition}
                 onChange={(e) => setSelectedCondition(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500"
               >
                 <option value="">All Conditions</option>
                 <option value="blocked">Blocked</option>

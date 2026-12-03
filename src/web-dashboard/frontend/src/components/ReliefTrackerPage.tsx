@@ -7,6 +7,7 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
+import CitizenNavbar from './CitizenNavbar';
 
 // Fix for default markers
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -367,104 +368,109 @@ const ReliefTrackerPage: React.FC = () => {
   const analytics = getAnalytics();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
-      {/* Header */}
-      <header className="bg-gradient-to-r from-blue-600 to-green-600 text-white shadow-lg">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
+    <div className="min-h-screen bg-slate-50/80 pb-24 lg:pb-8">
+      <CitizenNavbar />
+
+      {/* Page Subheader */}
+      <div className="bg-white border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
               <button
+                type="button"
                 onClick={() => navigate('/citizen')}
-                className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+                className="p-2 hover:bg-slate-100 text-slate-600 rounded-xl transition-colors"
+                aria-label="Back to home"
               >
-                <ArrowLeft className="h-6 w-6" />
+                <ArrowLeft className="h-5 w-5" />
               </button>
+              <div className="p-2 rounded-2xl bg-violet-50 shrink-0">
+                <img src="/icons/relief.png" alt="Relief Hub" className="h-8 w-8 object-contain" />
+              </div>
               <div>
-                <h1 className="text-2xl font-bold">Relief Demand & Supply Tracker</h1>
-                <p className="text-blue-100 text-sm">Real-time coordination platform</p>
+                <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Relief Demand &amp; Supply Tracker
+                </h1>
+                <p className="text-slate-500 text-xs sm:text-sm">Real-time relief coordination platform</p>
               </div>
             </div>
-            <img 
-              src="/favicon.png" 
-              alt="ResQ Hub Logo" 
-              className="h-10 w-10"
-            />
           </div>
         </div>
-      </header>
+      </div>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-6xl mx-auto">
-          {/* Hero Section */}
-          <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        <div className="max-w-6xl mx-auto space-y-6">
+          {/* Hero Action Section */}
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8">
             <div className="text-center mb-6">
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
                 Get Help or Volunteer
               </h2>
-              <p className="text-gray-600 max-w-3xl mx-auto">
-                Real-time coordination platform connecting affected residents with volunteers and 
-                authorities during flood emergencies.
+              <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+                Connecting affected residents with volunteers and authorities during flood emergencies.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <button
                 onClick={() => navigate('/citizen/report')}
-                className="bg-red-600 hover:bg-red-700 text-white p-6 rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center justify-center space-x-3"
+                className="bg-red-600 hover:bg-red-700 text-white p-5 sm:p-6 rounded-2xl shadow-sm hover:shadow-md transition-all flex items-center justify-center space-x-3"
               >
-                <AlertCircle className="h-8 w-8" />
+                <AlertCircle className="h-7 w-7 shrink-0" />
                 <div className="text-left">
-                  <div className="text-xl font-bold">Ask for Support</div>
-                  <div className="text-sm text-red-100">Request immediate assistance</div>
+                  <div className="text-lg sm:text-xl font-bold">Ask for Support</div>
+                  <div className="text-xs sm:text-sm text-red-100">Request immediate assistance</div>
                 </div>
               </button>
 
               <button
                 onClick={() => navigate('/citizen/volunteer')}
-                className="bg-green-600 hover:bg-green-700 text-white p-6 rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center justify-center space-x-3"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white p-5 sm:p-6 rounded-2xl shadow-sm hover:shadow-md transition-all flex items-center justify-center space-x-3"
               >
-                <Heart className="h-8 w-8" />
+                <Heart className="h-7 w-7 shrink-0" />
                 <div className="text-left">
-                  <div className="text-xl font-bold">Offer Support</div>
-                  <div className="text-sm text-green-100">Volunteer or donate resources</div>
+                  <div className="text-lg sm:text-xl font-bold">Offer Support</div>
+                  <div className="text-xs sm:text-sm text-emerald-100">Volunteer or donate resources</div>
                 </div>
               </button>
             </div>
           </div>
 
           {/* Analytics Dashboard */}
-          <div className="bg-white rounded-xl shadow-lg p-4 md:p-8 mb-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-3">
-              <div className="flex items-center space-x-3">
-                <BarChart3 className="h-6 md:h-7 w-6 md:w-7 text-blue-600" />
-                <h2 className="text-xl md:text-2xl font-bold text-gray-900">Relief Analytics</h2>
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-7">
+            <div className="flex flex-col md:flex-row md:items-center justify-between mb-5 gap-3">
+              <div className="flex items-center space-x-2.5">
+                <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                  <BarChart3 className="h-5 w-5" />
+                </div>
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900">Relief Analytics</h2>
               </div>
-              <div className="flex items-center space-x-2 text-xs md:text-sm text-gray-600">
-                <RefreshCw className={`h-4 w-4 ${autoRefresh ? 'animate-spin' : ''}`} />
+              <div className="flex items-center space-x-2 text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full w-fit">
+                <RefreshCw className={`h-3.5 w-3.5 ${autoRefresh ? 'animate-spin text-emerald-600' : ''}`} />
                 <span>Last updated: {lastRefresh.toLocaleTimeString()}</span>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
-              <div className="bg-red-50 rounded-lg p-4 border-2 border-red-200">
-                <div className="text-3xl font-bold text-red-600">{analytics.urgencyCounts.emergency}</div>
-                <div className="text-sm text-red-800">Emergency</div>
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+              <div className="bg-rose-50/80 rounded-2xl p-4 border border-rose-100">
+                <div className="text-2xl sm:text-3xl font-extrabold text-red-600">{analytics.urgencyCounts.emergency}</div>
+                <div className="text-xs font-medium text-red-800 mt-1">Emergency</div>
               </div>
-              <div className="bg-orange-50 rounded-lg p-4 border-2 border-orange-200">
-                <div className="text-3xl font-bold text-orange-600">{analytics.urgencyCounts.high}</div>
-                <div className="text-sm text-orange-800">High Urgency</div>
+              <div className="bg-orange-50/80 rounded-2xl p-4 border border-orange-100">
+                <div className="text-2xl sm:text-3xl font-extrabold text-orange-600">{analytics.urgencyCounts.high}</div>
+                <div className="text-xs font-medium text-orange-800 mt-1">High Urgency</div>
               </div>
-              <div className="bg-blue-50 rounded-lg p-4 border-2 border-blue-200">
-                <div className="text-3xl font-bold text-blue-600">{analytics.urgencyCounts.medium}</div>
-                <div className="text-sm text-blue-800">Medium</div>
+              <div className="bg-blue-50/80 rounded-2xl p-4 border border-blue-100">
+                <div className="text-2xl sm:text-3xl font-extrabold text-blue-600">{analytics.urgencyCounts.medium}</div>
+                <div className="text-xs font-medium text-blue-800 mt-1">Medium</div>
               </div>
-              <div className="bg-green-50 rounded-lg p-4 border-2 border-green-200">
-                <div className="text-3xl font-bold text-green-600">{analytics.urgencyCounts.low}</div>
-                <div className="text-sm text-green-800">Low / Offers</div>
+              <div className="bg-emerald-50/80 rounded-2xl p-4 border border-emerald-100">
+                <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600">{analytics.urgencyCounts.low}</div>
+                <div className="text-xs font-medium text-emerald-800 mt-1">Low / Offers</div>
               </div>
-              <div className="bg-purple-50 rounded-lg p-4 border-2 border-purple-200">
-                <div className="text-3xl font-bold text-purple-600">{analytics.verifiedCount}</div>
-                <div className="text-sm text-purple-800">✓ Verified</div>
+              <div className="bg-indigo-50/80 rounded-2xl p-4 border border-indigo-100 col-span-2 md:col-span-1">
+                <div className="text-2xl sm:text-3xl font-extrabold text-indigo-600">{analytics.verifiedCount}</div>
+                <div className="text-xs font-medium text-indigo-800 mt-1">Verified</div>
               </div>
             </div>
 
@@ -521,7 +527,7 @@ const ReliefTrackerPage: React.FC = () => {
           </div>
 
           {/* Find Nearby Help Section with Advanced Filters */}
-          <div className="bg-white rounded-xl shadow-lg p-4 md:p-8 mb-8">
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-7">
             <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-3">
               <div className="flex items-center space-x-3">
                 <Filter className="h-6 md:h-7 w-6 md:w-7 text-blue-600" />
@@ -715,7 +721,7 @@ const ReliefTrackerPage: React.FC = () => {
           </div>
 
           {/* Live Relief Camps Map */}
-          <div className="bg-white rounded-xl shadow-lg p-4 md:p-8 mb-8">
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-7">
             <div className="mb-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3">
                 <div>
@@ -975,7 +981,7 @@ const ReliefTrackerPage: React.FC = () => {
           </div>
 
           {/* How It Works */}
-          <div className="bg-gradient-to-r from-blue-600 to-green-600 rounded-xl shadow-lg p-8 text-white mb-8">
+          <div className="bg-gradient-to-r from-indigo-600 to-violet-700 rounded-3xl shadow-sm p-6 sm:p-8 text-white">
             <h2 className="text-2xl font-bold mb-6 text-center">How It Works</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6">

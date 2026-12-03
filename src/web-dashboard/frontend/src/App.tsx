@@ -40,174 +40,176 @@ import EnhancedSafeRoutesPage from './components/EnhancedSafeRoutesPage';
 import EnhancedRouteMapPage from './components/EnhancedRouteMapPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import ErrorBoundary from './components/ErrorBoundary';
+import MobileBottomNav from './components/MobileBottomNav';
 
 function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
         <Router>
-          <div className="App">
-            <Routes>
-              <Route path="/login" element={<LoginPage />} />
-              <Route 
-                path="/dashboard" 
-                element={
-                  <ProtectedRoute>
-                    <DashboardRouter />
-                  </ProtectedRoute>
-                } 
+            <div className="App">
+              <Routes>
+                <Route path="/login" element={<LoginPage />} />
+                <Route
+                  path="/dashboard"
+                  element={
+                    <ProtectedRoute>
+                      <DashboardRouter />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/sos"
+                  element={
+                    <ProtectedRoute requiredRole="admin">
+                      <SOSDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/disasters"
+                  element={
+                    <ProtectedRoute>
+                      <DisasterManagement />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/map"
+                  element={<Navigate to="/map/disaster" replace />}
+                />
+                <Route
+                  path="/map/disaster"
+                  element={
+                    <ProtectedRoute>
+                      <DisasterHeatMap />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/map/sos"
+                  element={
+                    <ProtectedRoute requiredRole="admin">
+                      <SOSHeatMap />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/resources"
+                  element={
+                    <ProtectedRoute>
+                      <ResourceManagement />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/analytics"
+                  element={
+                    <ProtectedRoute>
+                      <AnalyticsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                {/* Payment routes removed - focusing on disaster response features */}
+                {/* <Route path="/payments" element={<ProtectedRoute><PaymentStatistics /></ProtectedRoute>} /> */}
+                <Route
+                  path="/settings"
+                  element={
+                    <ProtectedRoute>
+                      <Settings />
+                    </ProtectedRoute>
+                  }
+                />
+                {/* NDX routes removed - mock DPI integration not needed for production */}
+                {/* <Route path="/ndx" element={<ProtectedRoute><NDXPage /></ProtectedRoute>} /> */}
+                <Route
+                  path="/missing-persons"
+                  element={
+                    <ProtectedRoute>
+                      <MissingPersonsDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/relief-data"
+                  element={
+                    <ProtectedRoute>
+                      <ReliefDataDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/reports"
+                  element={
+                    <ProtectedRoute>
+                      <ReportsDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/incident-reports"
+                  element={
+                    <ProtectedRoute>
+                      <AdminIncidentReportsPage />
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* Missing Persons Routes */}
+                <Route
+                  path="/admin/missing-persons/verify"
+                  element={
+                    <ProtectedRoute>
+                      <MissingPersonVerificationPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/missing-persons/review"
+                  element={
+                    <ProtectedRoute requiredRole="admin">
+                      <AdminReviewDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/missing-persons/report"
+                  element={<ReportMissingPersonPage />}
+                />
+                <Route path="/missing-persons/search" element={<MissingPersonSearchPage />} />
+
+                {/* Public Citizen Routes - No Authentication Required */}
+                <Route path="/citizen" element={<CitizenDashboard />} />
+                <Route path="/citizen/login" element={<CitizenLoginPage />} />
+                <Route path="/citizen/signup" element={<CitizenSignupPage />} />
+                <Route path="/citizen/sos" element={<CitizenSOSPage />} />
+                <Route path="/citizen/report" element={<CitizenReportPage />} />
+                <Route path="/citizen/chat" element={<CitizenChatPage />} />
+                <Route path="/citizen/map" element={<CitizenMapPage />} />
+                <Route path="/citizen/relief-tracker" element={<ReliefTrackerPage />} />
+                <Route path="/citizen/sos-tracker" element={<SOSEmergencyTrackerPage />} />
+                <Route path="/citizen/submit-sos" element={<SubmitSOSEmergencyPage />} />
+                <Route path="/citizen/emergency-contacts" element={<EmergencyContactsPage />} />
+                <Route path="/citizen/volunteer" element={<VolunteerFormPage />} />
+                <Route path="/citizen/route-watch" element={<LankaRouteWatchPage />} />
+                <Route path="/citizen/report-road" element={<ReportRoadIssuePage />} />
+                <Route path="/citizen/safe-routes" element={<EnhancedSafeRoutesPage />} />
+                <Route path="/citizen/route-map" element={<EnhancedRouteMapPage />} />              {/* Redirect root to citizen dashboard */}
+                <Route path="/" element={<Navigate to="/citizen" replace />} />
+                <Route path="*" element={<Navigate to="/citizen" replace />} />
+              </Routes>
+              <MobileBottomNav />
+              <Toaster
+                position="top-right"
+                toastOptions={{
+                  duration: 4000,
+                  style: {
+                    background: '#363636',
+                    color: '#fff',
+                  },
+                }}
               />
-              <Route 
-                path="/sos" 
-                element={
-                  <ProtectedRoute requiredRole="admin">
-                    <SOSDashboard />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/disasters" 
-                element={
-                  <ProtectedRoute>
-                    <DisasterManagement />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/map" 
-                element={<Navigate to="/map/disaster" replace />} 
-              />
-              <Route 
-                path="/map/disaster" 
-                element={
-                  <ProtectedRoute>
-                    <DisasterHeatMap />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/map/sos" 
-                element={
-                  <ProtectedRoute requiredRole="admin">
-                    <SOSHeatMap />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/resources" 
-                element={
-                  <ProtectedRoute>
-                    <ResourceManagement />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/analytics" 
-                element={
-                  <ProtectedRoute>
-                    <AnalyticsPage />
-                  </ProtectedRoute>
-                } 
-              />
-              {/* Payment routes removed - focusing on disaster response features */}
-              {/* <Route path="/payments" element={<ProtectedRoute><PaymentStatistics /></ProtectedRoute>} /> */}
-              <Route 
-                path="/settings" 
-                element={
-                  <ProtectedRoute>
-                    <Settings />
-                  </ProtectedRoute>
-                } 
-              />
-              {/* NDX routes removed - mock DPI integration not needed for production */}
-              {/* <Route path="/ndx" element={<ProtectedRoute><NDXPage /></ProtectedRoute>} /> */}
-              <Route 
-                path="/missing-persons" 
-                element={
-                  <ProtectedRoute>
-                    <MissingPersonsDashboard />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/relief-data" 
-                element={
-                  <ProtectedRoute>
-                    <ReliefDataDashboard />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/reports" 
-                element={
-                  <ProtectedRoute>
-                    <ReportsDashboard />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/admin/incident-reports" 
-                element={
-                  <ProtectedRoute>
-                    <AdminIncidentReportsPage />
-                  </ProtectedRoute>
-                } 
-              />
-              
-              {/* Missing Persons Routes */}
-              <Route 
-                path="/admin/missing-persons/verify" 
-                element={
-                  <ProtectedRoute>
-                    <MissingPersonVerificationPage />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/admin/missing-persons/review" 
-                element={
-                  <ProtectedRoute requiredRole="admin">
-                    <AdminReviewDashboard />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/missing-persons/report" 
-                element={<ReportMissingPersonPage />}
-              />
-              <Route path="/missing-persons/search" element={<MissingPersonSearchPage />} />
-              
-              {/* Public Citizen Routes - No Authentication Required */}
-              <Route path="/citizen" element={<CitizenDashboard />} />
-              <Route path="/citizen/login" element={<CitizenLoginPage />} />
-              <Route path="/citizen/signup" element={<CitizenSignupPage />} />
-              <Route path="/citizen/sos" element={<CitizenSOSPage />} />
-              <Route path="/citizen/report" element={<CitizenReportPage />} />
-              <Route path="/citizen/chat" element={<CitizenChatPage />} />
-              <Route path="/citizen/map" element={<CitizenMapPage />} />
-              <Route path="/citizen/relief-tracker" element={<ReliefTrackerPage />} />
-              <Route path="/citizen/sos-tracker" element={<SOSEmergencyTrackerPage />} />
-              <Route path="/citizen/submit-sos" element={<SubmitSOSEmergencyPage />} />
-              <Route path="/citizen/emergency-contacts" element={<EmergencyContactsPage />} />
-              <Route path="/citizen/volunteer" element={<VolunteerFormPage />} />
-          <Route path="/citizen/route-watch" element={<LankaRouteWatchPage />} />
-          <Route path="/citizen/report-road" element={<ReportRoadIssuePage />} />
-          <Route path="/citizen/safe-routes" element={<EnhancedSafeRoutesPage />} />
-          <Route path="/citizen/route-map" element={<EnhancedRouteMapPage />} />              {/* Redirect root to citizen dashboard */}
-              <Route path="/" element={<Navigate to="/citizen" replace />} />
-              <Route path="*" element={<Navigate to="/citizen" replace />} />
-            </Routes>
-            <Toaster 
-              position="top-right"
-              toastOptions={{
-                duration: 4000,
-                style: {
-                  background: '#363636',
-                  color: '#fff',
-                },
-              }}
-            />
-          </div>
+            </div>
         </Router>
       </AuthProvider>
     </ErrorBoundary>
