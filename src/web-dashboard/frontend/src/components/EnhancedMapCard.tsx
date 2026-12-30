@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Phone, Navigation, Info, X, Users, Droplets, Battery, MapPin, Clock } from 'lucide-react';
 
 interface EnhancedMapCardProps {
@@ -42,6 +43,15 @@ export const EnhancedMapCard: React.FC<EnhancedMapCardProps> = ({
 }) => {
   const [showDetails, setShowDetails] = useState(false);
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    if (!showDetails) return;
+    dialogRef.current?.showModal();
+    closeRef.current?.focus();
+  }, [showDetails]);
+
   const config = typeConfig[type];
   const priorityStyle = priorityConfig[priority] || priorityConfig['MEDIUM'];
 
@@ -60,9 +70,14 @@ export const EnhancedMapCard: React.FC<EnhancedMapCardProps> = ({
     window.open(url, '_blank');
   };
 
-  const DetailModal = () => (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-[10000] flex items-center justify-center p-4 animate-fadeIn">
-      <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-slideUp">
+  const renderDetails = () => (
+    <dialog
+      ref={dialogRef}
+      aria-label={title}
+      onClose={() => setShowDetails(false)}
+      className="fixed inset-0 m-auto w-full max-w-none max-h-none bg-transparent p-4 open:flex items-center justify-center backdrop:bg-black/50 animate-fadeIn"
+    >
+      <div className="bg-white rounded-2xl max-w-md w-full [overflow-wrap:anywhere] max-h-[90dvh] overflow-y-auto shadow-2xl animate-slideUp">
         {/* Header */}
         <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-2xl">
           <div className="flex items-center gap-3">
@@ -75,8 +90,10 @@ export const EnhancedMapCard: React.FC<EnhancedMapCardProps> = ({
             </div>
           </div>
           <button
-            onClick={() => setShowDetails(false)}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            ref={closeRef}
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close details"
+            className="shrink-0 p-3 hover:bg-gray-100 rounded-full transition-colors"
           >
             <X className="h-5 w-5 text-gray-500" />
           </button>
@@ -253,12 +270,12 @@ export const EnhancedMapCard: React.FC<EnhancedMapCardProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 
   return (
     <>
-      <div className="bg-white rounded-xl shadow-lg overflow-hidden min-w-[280px] max-w-[320px] sm:max-w-[380px] animate-slideUp">
+      <div className="bg-white rounded-xl shadow-lg overflow-y-auto max-h-[calc(100dvh-96px)] whitespace-normal [overflow-wrap:anywhere] w-[min(380px,calc(100vw-64px))] max-w-[320px] sm:max-w-[380px] animate-slideUp">
         {/* Header */}
         <div className="relative">
           {/* Priority Badge */}
@@ -272,7 +289,8 @@ export const EnhancedMapCard: React.FC<EnhancedMapCardProps> = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="absolute top-3 right-3 z-10 p-1.5 bg-white rounded-full shadow-md hover:bg-gray-100 transition-colors"
+              aria-label="Close card"
+              className="absolute top-1 right-1 z-10 p-3.5 bg-white rounded-full shadow-md hover:bg-gray-100 transition-colors"
             >
               <X className="h-4 w-4 text-gray-600" />
             </button>
@@ -329,7 +347,7 @@ export const EnhancedMapCard: React.FC<EnhancedMapCardProps> = ({
           </div>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="text-center p-2 bg-gray-50 rounded-lg">
               <Droplets className="h-4 w-4 mx-auto text-blue-500 mb-1" />
               <p className="text-xs font-semibold text-gray-900">
@@ -415,7 +433,7 @@ export const EnhancedMapCard: React.FC<EnhancedMapCardProps> = ({
       </div>
 
       {/* Details Modal */}
-      {showDetails && <DetailModal />}
+      {showDetails && createPortal(renderDetails(), document.body)}
     </>
   );
 };
