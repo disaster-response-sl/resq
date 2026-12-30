@@ -630,7 +630,7 @@ const CitizenMapPage: React.FC = () => {
                     position={[disaster.location.lat, disaster.location.lng]}
                     icon={disasterIcon(disaster.type)}
                   >
-                    <Popup maxWidth={400} minWidth={280} closeButton={false}>
+                    <Popup maxWidth={400} closeButton={false}>
                       <EnhancedMapCard
                         type="disaster"
                         priority={disaster.severity?.toUpperCase() as any}
@@ -661,7 +661,7 @@ const CitizenMapPage: React.FC = () => {
                   position={[flood.lat, flood.lng]}
                   icon={floodIcon(flood.severity)}
                 >
-                  <Popup maxWidth={400} minWidth={280} closeButton={false}>
+                  <Popup maxWidth={400} closeButton={false}>
                     <EnhancedMapCard
                       type="flood"
                       priority={flood.severity?.toUpperCase() as any}
@@ -709,7 +709,7 @@ const CitizenMapPage: React.FC = () => {
                     position={[sos.location.lat, sos.location.lng]}
                     icon={createCustomIcon('#ef4444', '🚨')}
                   >
-                  <Popup maxWidth={400} minWidth={280} closeButton={false}>
+                  <Popup maxWidth={400} closeButton={false}>
                     <EnhancedMapCard
                       type="sos"
                       priority={(sos.priority?.toUpperCase() as any) || 'HIGH'}
@@ -743,7 +743,7 @@ const CitizenMapPage: React.FC = () => {
                     position={[req.latitude, req.longitude]}
                     icon={createCustomIcon('#dc2626', '⚠️')}
                   >
-                    <Popup maxWidth={400} minWidth={280} closeButton={false}>
+                    <Popup maxWidth={400} closeButton={false}>
                       <EnhancedMapCard
                         type="sos"
                         priority={req.priority as any}
@@ -825,7 +825,7 @@ const CitizenMapPage: React.FC = () => {
                   position={[camp.latitude, camp.longitude]}
                   icon={reliefIcon(camp.urgency)}
                 >
-                  <Popup maxWidth={400} minWidth={280} closeButton={false}>
+                  <Popup maxWidth={400} closeButton={false}>
                     <EnhancedMapCard
                       type="relief"
                       priority={camp.urgency?.toUpperCase() as any}
